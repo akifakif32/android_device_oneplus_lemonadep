@@ -100,6 +100,11 @@ $(call soong_config_set,surfaceflinger,frame_rate_category_min,60)
 # device/oneplus/sm8350-common's OPlusFrameworksResCommon overlay).
 TARGET_DOZE_DOUBLE_TAP_PULSE_SUPPORTED := true
 
+# Shows the "Disable Bluetooth LE Audio" developer option. ro.bluetooth.leaudio_switcher.*
+# has no property_contexts entry (default_prop), so vendor_init can't set it from vendor.prop.
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.bluetooth.leaudio_switcher.supported=true
+
 # Inherit from the common OEM chipset makefile.
 $(call inherit-product, device/oneplus/sm8350-common/common.mk)
 
